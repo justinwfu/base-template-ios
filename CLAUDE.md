@@ -9,14 +9,14 @@
 - **Platform:** iOS 17+, SwiftUI, SwiftData with CloudKit (private database)
 - **Build:** xcodegen — `project.yml` is the source of truth; `.xcodeproj` is generated and gitignored
 - **Analytics:** PostHog (`Analytics.shared.capture(_:properties:)`)
-- **Monitoring:** Sentry (auto-init in `__PROJECT_NAME__App`)
+- **Monitoring:** Sentry (auto-init in `__PROJECT_PASCAL__App`)
 - **Feedback:** in-app FeedbackView → POSTs to Cloudflare worker → creates Linear issue
 - **Config:** xcconfig-based secrets in `Config/Secrets.xcconfig` (gitignored)
 
 ## Working in this repo
 
 - **Regenerate Xcode project** after editing `project.yml`: `xcodegen generate`
-- **Run tests:** `xcodebuild test -scheme __PROJECT_NAME__ -destination 'platform=iOS Simulator,name=iPhone 15'`
+- **Run tests:** `xcodebuild test -scheme __PROJECT_PASCAL__ -destination 'platform=iOS Simulator,name=iPhone 15'`
 - **Lint:** `swiftlint` (warns only; not gating)
 - **Never commit** `Config/Secrets.xcconfig` — gitignored
 - **Never commit** the generated `.xcodeproj` — gitignored

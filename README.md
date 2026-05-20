@@ -19,15 +19,33 @@ iOS app base template for `/mili:scaffold`. SwiftUI + SwiftData + CloudKit, with
 Use `/mili:scaffold <name> --ios` (once the scaffold skill knows about iOS), or manually:
 
 ```bash
-gh repo create <name> --template justinwfu/base-template-ios --private --clone
-cd <name>
-# Replace __PROJECT_NAME__ everywhere
-fd -t f . | xargs sed -i '' 's/__PROJECT_NAME__/<name>/g'
-fd -t f __PROJECT_NAME__ -x sh -c 'mv "$1" "${1//__PROJECT_NAME__/<name>}"' _ {}
+NAME=dbt-card                     # your kebab-case repo/bundle name
+PASCAL=DbtCard                    # PascalCase equivalent — Swift type/module name
+
+gh repo create "$NAME" --template justinwfu/base-template-ios --private --clone
+cd "$NAME"
+
+# Replace placeholders in file contents (-print0 + xargs -0 handles spaces in Preview Content/)
+find . -type f -not -path './.git/*' -print0 \
+  | xargs -0 sed -i '' "s/__PROJECT_PASCAL__/$PASCAL/g; s/__PROJECT_NAME__/$NAME/g"
+
+# Rename files (PASCAL placeholder only — those are Swift type-named)
+find . -type f -name '*__PROJECT_PASCAL__*' -print0 \
+  | while IFS= read -r -d '' f; do mv "$f" "${f//__PROJECT_PASCAL__/$PASCAL}"; done
+
 cp Config/Secrets.xcconfig.example Config/Secrets.xcconfig
 xcodegen generate
-open <name>.xcodeproj
+open "$PASCAL.xcodeproj"
 ```
+
+### Placeholder convention
+
+| Placeholder | Form | Used for |
+|-------------|------|----------|
+| `__PROJECT_NAME__` | `dbt-card` (kebab) | Bundle ID, CloudKit container, GitHub repo URL, feedback `app` field |
+| `__PROJECT_PASCAL__` | `DbtCard` (PascalCase) | Swift module/type names, `.xcodeproj` name, scheme name, file names |
+
+Why two: Swift identifiers can't contain hyphens, but bundle IDs and repo names are kebab by convention.
 
 ## Per-install setup
 

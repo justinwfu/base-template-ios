@@ -30,8 +30,8 @@ jobs:
         run: |
           set -o pipefail
           xcodebuild build \
-            -project __PROJECT_NAME__.xcodeproj \
-            -scheme __PROJECT_NAME__ \
+            -project __PROJECT_PASCAL__.xcodeproj \
+            -scheme __PROJECT_PASCAL__ \
             -destination 'generic/platform=iOS Simulator' \
             CODE_SIGNING_ALLOWED=NO
 
@@ -56,7 +56,7 @@ jobs:
         run: |
           set -o pipefail
           xcodebuild test \
-            -project __PROJECT_NAME__.xcodeproj \
-            -scheme __PROJECT_NAME__ \
+            -project __PROJECT_PASCAL__.xcodeproj \
+            -scheme __PROJECT_PASCAL__ \
             -destination "platform=iOS Simulator,name=${{ steps.pick-sim.outputs.device }}" \
             CODE_SIGNING_ALLOWED=NO

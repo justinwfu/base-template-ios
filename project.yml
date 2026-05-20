@@ -1,4 +1,4 @@
-name: __PROJECT_NAME__
+name: __PROJECT_PASCAL__
 
 options:
   bundleIdPrefix: com.justinfu
@@ -35,14 +35,14 @@ packages:
     from: 8.0.0
 
 targets:
-  __PROJECT_NAME__:
+  __PROJECT_PASCAL__:
     type: application
     platform: iOS
     sources:
       - path: App
         excludes:
           - "Resources/Info.plist"
-          - "Resources/__PROJECT_NAME__.entitlements"
+          - "Resources/__PROJECT_PASCAL__.entitlements"
     resources:
       - path: App/Resources/Assets.xcassets
         optional: true
@@ -54,7 +54,7 @@ targets:
         PRODUCT_BUNDLE_IDENTIFIER: com.justinfu.__PROJECT_NAME__
         TARGETED_DEVICE_FAMILY: "1,2"
         INFOPLIST_FILE: App/Resources/Info.plist
-        CODE_SIGN_ENTITLEMENTS: App/Resources/__PROJECT_NAME__.entitlements
+        CODE_SIGN_ENTITLEMENTS: App/Resources/__PROJECT_PASCAL__.entitlements
         DEVELOPMENT_ASSET_PATHS: '"App/Preview Content"'
         ENABLE_PREVIEWS: "YES"
     dependencies:
@@ -63,7 +63,7 @@ targets:
       - package: Sentry
         product: Sentry
 
-  __PROJECT_NAME__Tests:
+  __PROJECT_PASCAL__Tests:
     type: bundle.unit-test
     platform: iOS
     sources:
@@ -73,19 +73,19 @@ targets:
         PRODUCT_BUNDLE_IDENTIFIER: com.justinfu.__PROJECT_NAME__.tests
         GENERATE_INFOPLIST_FILE: "YES"
     dependencies:
-      - target: __PROJECT_NAME__
+      - target: __PROJECT_PASCAL__
 
 schemes:
-  __PROJECT_NAME__:
+  __PROJECT_PASCAL__:
     build:
       targets:
-        __PROJECT_NAME__: all
-        __PROJECT_NAME__Tests: [test]
+        __PROJECT_PASCAL__: all
+        __PROJECT_PASCAL__Tests: [test]
     run:
       config: Debug
     test:
       config: Debug
       targets:
-        - __PROJECT_NAME__Tests
+        - __PROJECT_PASCAL__Tests
     archive:
       config: Release

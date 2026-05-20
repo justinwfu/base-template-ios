@@ -1,8 +1,8 @@
 import XCTest
 import SwiftData
-@testable import __PROJECT_NAME__
+@testable import __PROJECT_PASCAL__
 
-final class __PROJECT_NAME__Tests: XCTestCase {
+final class __PROJECT_PASCAL__Tests: XCTestCase {
     var container: ModelContainer!
 
     override func setUpWithError() throws {

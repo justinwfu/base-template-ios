@@ -33,7 +33,7 @@ private struct HomeView: View {
                     .onDelete(perform: delete)
                 }
             }
-            .navigationTitle("__PROJECT_NAME__")
+            .navigationTitle("__PROJECT_PASCAL__")
             .toolbar {
                 Button {
                     add()

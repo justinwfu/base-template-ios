@@ -2,7 +2,7 @@ import SwiftUI
 import SwiftData
 
 @main
-struct __PROJECT_NAME__App: App {
+struct __PROJECT_PASCAL__App: App {
     init() {
         Monitoring.start()
         Analytics.start()
