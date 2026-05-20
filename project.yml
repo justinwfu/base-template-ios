@@ -1,0 +1,91 @@
+name: __PROJECT_NAME__
+
+options:
+  bundleIdPrefix: com.justinfu
+  deploymentTarget:
+    iOS: "17.0"
+  developmentLanguage: en
+  createIntermediateGroups: true
+  generateEmptyDirectories: true
+
+configs:
+  Debug: debug
+  Release: release
+
+settings:
+  base:
+    SWIFT_VERSION: "5.10"
+    CODE_SIGN_STYLE: Automatic
+    SWIFT_STRICT_CONCURRENCY: complete
+    ENABLE_USER_SCRIPT_SANDBOXING: "YES"
+    GENERATE_INFOPLIST_FILE: "NO"
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+
+configFiles:
+  Debug: Config/Secrets.xcconfig
+  Release: Config/Secrets.xcconfig
+
+packages:
+  PostHog:
+    url: https://github.com/PostHog/posthog-ios
+    from: 3.0.0
+  Sentry:
+    url: https://github.com/getsentry/sentry-cocoa
+    from: 8.0.0
+
+targets:
+  __PROJECT_NAME__:
+    type: application
+    platform: iOS
+    sources:
+      - path: App
+        excludes:
+          - "Resources/Info.plist"
+          - "Resources/__PROJECT_NAME__.entitlements"
+    resources:
+      - path: App/Resources/Assets.xcassets
+        optional: true
+      - path: App/Preview Content
+        optional: true
+        buildPhase: none
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.justinfu.__PROJECT_NAME__
+        TARGETED_DEVICE_FAMILY: "1,2"
+        INFOPLIST_FILE: App/Resources/Info.plist
+        CODE_SIGN_ENTITLEMENTS: App/Resources/__PROJECT_NAME__.entitlements
+        DEVELOPMENT_ASSET_PATHS: '"App/Preview Content"'
+        ENABLE_PREVIEWS: "YES"
+    dependencies:
+      - package: PostHog
+        product: PostHog
+      - package: Sentry
+        product: Sentry
+
+  __PROJECT_NAME__Tests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: AppTests
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.justinfu.__PROJECT_NAME__.tests
+        GENERATE_INFOPLIST_FILE: "YES"
+    dependencies:
+      - target: __PROJECT_NAME__
+
+schemes:
+  __PROJECT_NAME__:
+    build:
+      targets:
+        __PROJECT_NAME__: all
+        __PROJECT_NAME__Tests: [test]
+    run:
+      config: Debug
+    test:
+      config: Debug
+      targets:
+        - __PROJECT_NAME__Tests
+    archive:
+      config: Release

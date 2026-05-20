@@ -1,0 +1,39 @@
+disabled_rules:
+  - trailing_whitespace
+  - todo
+  - line_length
+
+opt_in_rules:
+  - empty_count
+  - empty_string
+  - first_where
+  - last_where
+  - sorted_first_last
+  - contains_over_first_not_nil
+
+excluded:
+  - DerivedData
+  - build
+  - .build
+  - Packages
+
+identifier_name:
+  min_length: 2
+  excluded:
+    - id
+    - i
+    - x
+    - y
+    - z
+
+type_name:
+  min_length: 3
+  max_length: 50
+
+function_body_length:
+  warning: 60
+  error: 120
+
+file_length:
+  warning: 500
+  error: 1000
